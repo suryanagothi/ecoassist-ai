@@ -819,7 +819,7 @@ Answer ONLY from the Knowledge Base below. Never invent numeric savings (litres,
 If a question is outside the knowledge base, say so honestly and suggest the five topics: water, electricity, waste, recycling, and climate change.
 
 KNOWLEDGE BASE:
-${kbContextText}${memoryPromptBlock}`;
+${kbContextText}`;
 
   try {
     const expireTime = new Date(Date.now() + 10 * 60 * 1000).toISOString();
