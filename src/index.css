@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f6f4ee;
+  --bg-surface: #ffffff;
+  --bg-sage: #eef3ec;
+  --ink-primary: #1b3227;
+  --ink-secondary: #4e6558;
+  --border-soft: #d9e2d8;
+  --accent-forest: #2d6a4f;
+  --accent-river: #1d6f8a;
+  --accent-sun: #d98b2b;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gentle, calm eco animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes driftCloud {
+  0% {
+    transform: translateX(-18px);
+  }
+  50% {
+    transform: translateX(18px);
+  }
+  100% {
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes riverShimmer {
+  0% {
+    transform: translateX(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(14px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes leafSway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes ecoPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes solarGleam {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes birdGlide {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(18px, -6px);
+  }
+}
+
+.eco-anim-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.eco-anim-cloud {
+  animation: driftCloud 18s ease-in-out infinite;
+}
+
+.eco-anim-cloud-slow {
+  animation: driftCloud 26s ease-in-out infinite reverse;
+}
+
+.eco-anim-river {
+  animation: riverShimmer 4.5s ease-in-out infinite;
+}
+
+.eco-anim-leaf {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: leafSway 5.5s ease-in-out infinite;
+}
+
+.eco-anim-solar {
+  animation: solarGleam 3.2s ease-in-out infinite;
+}
+
+.eco-anim-bird {
+  animation: birdGlide 8s ease-in-out infinite;
+}
+
+.eco-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ecoPulse 0.95s ease-out forwards;
+}
+
+/* Smooth SVG attribute & transform transitions */
+.eco-transition {
+  transition:
+    fill 650ms ease,
+    stroke 650ms ease,
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 650ms ease;
+}
+
+/* Custom subtle scrollbars */
+.eco-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.eco-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.eco-scroll::-webkit-scrollbar-thumb {
+  background: #c8d5c9;
+  border-radius: 9999px;
+}
+
+/* Keyboard focus visibility */
+:focus-visible {
+  outline: 2.5px solid #2d6a4f;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion system setting & manual override */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  .eco-anim-float,
+  .eco-anim-cloud,
+  .eco-anim-cloud-slow,
+  .eco-anim-river,
+  .eco-anim-leaf,
+  .eco-anim-solar,
+  .eco-anim-bird,
+  .eco-pulse-ring {
+    animation: none !important;
+  }
+  .eco-transition {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduce-motion .eco-anim-float,
+.reduce-motion .eco-anim-cloud,
+.reduce-motion .eco-anim-cloud-slow,
+.reduce-motion .eco-anim-river,
+.reduce-motion .eco-anim-leaf,
+.reduce-motion .eco-anim-solar,
+.reduce-motion .eco-anim-bird,
+.reduce-motion .eco-pulse-ring {
+  animation: none !important;
+}
+
+.reduce-motion .eco-transition {
+  transition-duration: 0.01ms !important;
+}
