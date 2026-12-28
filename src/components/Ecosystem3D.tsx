@@ -13,9 +13,11 @@ export const Ecosystem3D = forwardRef<EcosystemHandle | null, Ecosystem3DProps>(
   ({ progress, reducedMotion = false, ecoScore = 75, className = '' }, ref) => {
     const containerRef = useRef<HTMLDivElement>(null);
 
-    useImperativeHandle(ref, () => ({
-      reset: () => {},
-      pulse: () => {},
+   useImperativeHandle(ref, () => ({
+      captureSnapshot: () => {
+        const canvas = containerRef.current?.querySelector('canvas');
+        return canvas ? canvas.toDataURL('image/png') : null;
+      },
     }) as EcosystemHandle);
 
     const effectiveScore =
