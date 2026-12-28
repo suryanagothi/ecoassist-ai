@@ -1,6 +1,13 @@
-import React, { useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
+import { useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import * as THREE from 'three';
-import { EcosystemHandle, EcosystemProgress } from '../types';
+
+export type EcosystemHandle = {
+  reset?: () => void;
+  pulse?: () => void;
+  [key: string]: unknown;
+};
+
+export type EcosystemProgress = number | { score?: number; [key: string]: unknown };
 
 export interface Ecosystem3DProps {
   progress?: EcosystemProgress;
