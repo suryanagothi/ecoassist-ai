@@ -1,13 +1,6 @@
 import { useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import * as THREE from 'three';
-
-export type EcosystemHandle = {
-  reset?: () => void;
-  pulse?: () => void;
-  [key: string]: unknown;
-};
-
-export type EcosystemProgress = number | { score?: number; [key: string]: unknown };
+import type { EcosystemHandle, EcosystemProgress } from './EcosystemSVG';
 
 export interface Ecosystem3DProps {
   progress?: EcosystemProgress;
@@ -23,7 +16,7 @@ export const Ecosystem3D = forwardRef<EcosystemHandle | null, Ecosystem3DProps>(
     useImperativeHandle(ref, () => ({
       reset: () => {},
       pulse: () => {},
-    }));
+    }) as EcosystemHandle);
 
     const effectiveScore =
       typeof progress === 'number'
